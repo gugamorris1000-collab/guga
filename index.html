@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#10131c" />
+  <title>My First Website</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #10131c;
+      --panel: rgba(255,255,255,.07);
+      --text: #f5f6fb;
+      --muted: #a7adbd;
+      --accent: #9c87ff;
+      --accent-2: #60e1c2;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      background: radial-gradient(ellipse at 12% 8%, #30275c 0, transparent 38%),
+                  radial-gradient(ellipse at 90% 30%, #143c43 0, transparent 34%), var(--bg);
+      font: 16px/1.6 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1080px, calc(100% - 40px)); margin: auto; }
+    header { display:flex; align-items:center; justify-content:space-between; padding: 26px 0; }
+    .brand { display:flex; align-items:center; gap:11px; font-weight:750; letter-spacing:.02em; }
+    .mark { width:34px; height:34px; display:grid; place-items:center; border-radius:11px; color:#151326; background:linear-gradient(135deg,var(--accent),var(--accent-2)); }
+    nav { display:flex; gap:25px; color:var(--muted); font-size:.94rem; }
+    nav a:hover { color:var(--text); }
+    .hero { display:grid; grid-template-columns:1.15fr .85fr; gap:45px; align-items:center; padding: 82px 0 90px; }
+    .eyebrow { display:inline-flex; gap:9px; align-items:center; padding:7px 12px; color:#d5ceff; border:1px solid #8271dc55; background:#8170d91b; border-radius:999px; font-size:.85rem; }
+    .dot { width:8px; height:8px; background:var(--accent-2); border-radius:50%; box-shadow:0 0 12px var(--accent-2); }
+    h1 { margin:20px 0 16px; max-width:650px; font-size:clamp(2.8rem, 7vw, 5.2rem); line-height:1.04; letter-spacing:-.055em; }
+    h1 span { color:transparent; background:linear-gradient(90deg,#b4a5ff,var(--accent-2)); background-clip:text; -webkit-background-clip:text; }
+    .intro { max-width:570px; color:var(--muted); font-size:1.12rem; }
+    .actions { display:flex; align-items:center; gap:14px; margin-top:28px; flex-wrap:wrap; }
+    .button { display:inline-flex; align-items:center; justify-content:center; padding:12px 19px; border-radius:12px; font-weight:700; transition:transform .2s, filter .2s; }
+    .button:hover { transform:translateY(-2px); filter:brightness(1.08); }
+    .primary { color:#151326; background:linear-gradient(100deg,#b4a5ff,#7de8d0); }
+    .secondary { border:1px solid #ffffff24; background:#ffffff08; }
+    .art { min-height:310px; display:grid; place-items:center; position:relative; }
+    .orb { width:min(290px,70vw); aspect-ratio:1; position:relative; border-radius:50%; background:radial-gradient(circle at 34% 28%,#e0d9ff 0 3%,#a28cff 12%,#5746a4 38%,#23203f 69%,transparent 71%); filter:drop-shadow(0 20px 45px #8f7aff42); }
+    .orb:before,.orb:after { content:""; position:absolute; inset:12% -12%; border:1px solid #c9c0ff70; border-radius:50%; transform:rotate(-28deg); }
+    .orb:after { inset:23% -18%; transform:rotate(38deg); border-color:#68e4ce70; }
+    .spark { position:absolute; color:#fff; font-size:1.5rem; animation:float 3s ease-in-out infinite; }
+    .spark.one { top:15%; right:17%; } .spark.two { bottom:16%; left:13%; animation-delay:1s; color:#9df4df; }
+    @keyframes float { 50% { transform:translateY(-10px) rotate(12deg); } }
+    .section { padding:28px 0 80px; }
+    .section-heading { text-align:center; margin-bottom:30px; }
+    .section-heading h2 { margin:0 0 8px; font-size:2rem; letter-spacing:-.03em; }
+    .section-heading p { margin:0; color:var(--muted); }
+    .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:17px; }
+    .card { padding:23px; border:1px solid #ffffff14; background:var(--panel); border-radius:18px; backdrop-filter:blur(10px); }
+    .icon { width:42px; height:42px; display:grid; place-items:center; border-radius:13px; background:#a18bff22; font-size:1.2rem; }
+    .card h3 { margin:15px 0 7px; }
+    .card p { margin:0; color:var(--muted); font-size:.95rem; }
+    .note { display:flex; justify-content:space-between; gap:20px; align-items:center; margin:0 0 70px; padding:22px 25px; border:1px solid #60e1c244; border-radius:18px; background:linear-gradient(110deg,#60e1c20d,#9c87ff0d); }
+    .note strong { display:block; } .note span { color:var(--muted); font-size:.93rem; }
+    footer { border-top:1px solid #ffffff14; color:var(--muted); padding:22px 0 30px; font-size:.9rem; }
+    @media (max-width:760px) { .hero { grid-template-columns:1fr; padding:55px 0 55px; gap:5px; } .art { min-height:260px; } .cards { grid-template-columns:1fr; } nav { gap:14px; } }
+    @media (max-width:480px) { .wrap { width:min(100% - 28px,1080px); } nav a:nth-child(2) { display:none; } .note { align-items:flex-start; flex-direction:column; } }
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <a class="brand" href="#home" aria-label="My First Website home"><span class="mark">✦</span> YOUR BRAND</a>
+    <nav aria-label="Main navigation"><a href="#home">Home</a><a href="#features">Features</a><a href="#about">About</a></nav>
+  </header>
+
+  <main>
+    <section class="hero wrap" id="home">
+      <div>
+        <div class="eyebrow"><span class="dot"></span> YOUR NEXT BIG IDEA STARTS HERE</div>
+        <h1>Make something <span>awesome.</span></h1>
+        <p class="intro">Welcome to your new website. Make it yours by changing the words, colors, and sections to match your idea.</p>
+        <div class="actions">
+          <a class="button primary" href="#features">Explore the site <span aria-hidden="true">&nbsp;→</span></a>
+          <a class="button secondary" href="#about">About this page</a>
+        </div>
+      </div>
+      <div class="art" aria-hidden="true"><div class="orb"></div><span class="spark one">✦</span><span class="spark two">✧</span></div>
+    </section>
+
+    <section class="section wrap" id="features">
+      <div class="section-heading"><h2>A great place to begin</h2><p>Three simple building blocks for your first site.</p></div>
+      <div class="cards">
+        <article class="card"><div class="icon">🎨</div><h3>Make it yours</h3><p>Update the colors and text in this file to give your page its own style.</p></article>
+        <article class="card"><div class="icon">📱</div><h3>Works on phones</h3><p>The layout adjusts automatically for smaller screens and larger displays.</p></article>
+        <article class="card"><div class="icon">⚡</div><h3>Easy to run</h3><p>This page uses plain HTML, CSS, and JavaScript—no setup or extra installs.</p></article>
+      </div>
+    </section>
+
+    <section class="wrap" id="about">
+      <div class="note"><div><strong>Ready to customize?</strong><span>Open index.html in Visual Studio Code and edit anything you like.</span></div><a class="button secondary" href="#home" id="helloButton">Say hello&nbsp; 👋</a></div>
+    </section>
+  </main>
+
+  <footer><div class="wrap">© <span id="year"></span> YOUR BRAND · Made with curiosity.</div></footer>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    document.getElementById('helloButton').addEventListener('click', function (event) {
+      event.preventDefault();
+      alert('Hello! Your website is working. Now make it your own!');
+    });
+  </script>
+</body>
+</html>
